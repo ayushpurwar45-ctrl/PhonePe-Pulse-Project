@@ -98,18 +98,24 @@ if view in ["Overview","Transactions"]:
         if state!="All": q=q[q.state_name==state]
         q=q.groupby(["year","quarter"],as_index=False).trans_counts.sum()
         q["Period"]=q.year.astype(str)+" Q"+q.quarter.astype(str)
-        if chart_type == "Line":
-    fig = px.line(q, x="Period", y="trans_counts",
-                  title="Quarterly transaction trend",
-                  markers=True)
-elif chart_type == "Area":
-    fig = px.area(q, x="Period", y="trans_counts",
-                  title="Quarterly transaction trend")
-else:
-    fig = px.bar(q, x="Period", y="trans_counts",
-                 title="Quarterly transaction trend")
+                if chart_type == "Line":
+            fig = px.line(
+                q, x="Period", y="trans_counts",
+                title="Quarterly transaction trend",
+                markers=True
+            )
+        elif chart_type == "Area":
+            fig = px.area(
+                q, x="Period", y="trans_counts",
+                title="Quarterly transaction trend"
+            )
+        else:
+            fig = px.bar(
+                q, x="Period", y="trans_counts",
+                title="Quarterly transaction trend"
+            )
 
-st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True)
 
 st.subheader("Transaction category breakdown")
     cat=a.groupby("trans_type",as_index=False).agg(trans_counts=("trans_counts","sum"),amount=("amount","sum"))
