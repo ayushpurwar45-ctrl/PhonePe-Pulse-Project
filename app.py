@@ -99,19 +99,19 @@ if view in ["Overview","Transactions"]:
         q=q.groupby(["year","quarter"],as_index=False).trans_counts.sum()
         q["Period"]=q.year.astype(str)+" Q"+q.quarter.astype(str)
                 if  chart_type == "Line":
-            fig = px.line(
-                q, x="Period", y="trans_counts",
+                    fig = px.line(
+                        q, x="Period",    y="trans_counts",
                 title="Quarterly transaction trend",
-                markers=True
+                   markers=True
             )
               elif  chart_type == "Area":
-            fig = px.area(
-                q, x="Period", y="trans_counts",
+                    fig = px.area(
+                        q, x="Period",   y="trans_counts",
                 title="Quarterly transaction trend"
             )
         else:
             fig = px.bar(
-                q, x="Period", y="trans_counts",
+                q, x="Period",     y="trans_counts",
                 title="Quarterly transaction trend"
             )
 
