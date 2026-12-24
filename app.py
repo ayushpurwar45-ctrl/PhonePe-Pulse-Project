@@ -98,13 +98,13 @@ if view in ["Overview","Transactions"]:
         if state!="All": q=q[q.state_name==state]
         q=q.groupby(["year","quarter"],as_index=False).trans_counts.sum()
         q["Period"]=q.year.astype(str)+" Q"+q.quarter.astype(str)
-                if chart_type == "Line":
+                if  chart_type == "Line":
             fig = px.line(
                 q, x="Period", y="trans_counts",
                 title="Quarterly transaction trend",
                 markers=True
             )
-        elif chart_type == "Area":
+              elif  chart_type == "Area":
             fig = px.area(
                 q, x="Period", y="trans_counts",
                 title="Quarterly transaction trend"
